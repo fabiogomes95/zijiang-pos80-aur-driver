@@ -1,13 +1,29 @@
-# Zijiang POS80 AUR Driver
+# pos80-driver
 
-This is an Arch Linux AUR (Arch User Repository) script based on the original `zijiang-pos58-driver` project by Alexander Sulfrian.
+CUPS driver for the Zijiang POS80 thermal printer, packaged for Arch Linux.
 
-**Original Project:** [https://aur.archlinux.org/packages/zijiang-pos58-driver](https://aur.archlinux.org/packages/zijiang-pos58-driver)
+## Install
 
-## Changes
+From the AUR, with a helper such as `yay`:
 
-This script modifies the printer driver from the POS58 model to the **POS80** model.
+```bash
+yay -S pos80-driver
+```
 
-## How to Use
+Or build it from this repository:
 
-Please refer to the original project's instructions for building and installing, keeping in mind the driver change for POS80
+```bash
+git clone https://github.com/fabiogomes95/zijiang-pos80-aur-driver.git
+cd zijiang-pos80-aur-driver
+makepkg -si
+```
+
+Then add the printer in CUPS (`http://localhost:631`) and pick the POS80 model.
+
+## Notes
+
+- Requires `cups`. Supports `x86_64` and `i686`.
+- The package downloads the manufacturer's Linux driver and installs its filter
+  (`rastertozj`) and the POS80 PPD file.
+- Based on the [zijiang-pos58-driver](https://aur.archlinux.org/packages/zijiang-pos58-driver)
+  package, originally by Alexander Sulfrian.
